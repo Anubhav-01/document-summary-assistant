@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dine Booking Details</title>
+    </head>
+    <body>
+        <h1>Dine Booking Details</h1>
+
+        <form id="dineBookingForm">
+            <label for="visitorName">Visitor Name:</label>
+            <input type="text" id="visitorName" name="visitorName" required><br>
+            <br>
+            <label for="numMembers">Number of members:</label>
+            <input type="number" id="numMembers" name="numMembers" required><br>
+            <br>
+            <label for="contactNo">Contact No:</label>
+            <input type="tel" id="contactNo" name="contactNo" required><br>
+            <br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required><br>
+            <br>
+            <label>Type of Food:</label>.
+            <input type="radio" id="southIndian" name="foodType" value="South Indian" checked>
+            <label for="southIndian">South Indian</label>
+            <input type="radio" id="northIndian" name="foodType" value="North Indian">
+            <label for="northIndian">North Indian</label>
+            <input type="radio" id="chinese" name="foodType" value="Chinese">
+            <label for="chinese">Chinese</label>
+            <input type="radio" id="western" name="foodType" value="Western">
+            <label for="western">Western</label><br>
+
+            <label>Room Status:</label>
+            <input type="radio" id="ac" name="roomStatus" value="AC" checked>
+            <label for="ac">AC</label>
+            <input type="radio" id="nonAc" name="roomStatus" value="Non-AC">
+            <label for="nonAc">Non-AC</label><br>
+
+            <label for="venuePreference">Venue Preference:</label>
+            <select id="venuePreference" name="venuePreference">
+            <option value="select">--Select--</option>
+            <option value="option1">Option 1</option>
+            <option value="option2">Option 2</option>
+            <option value="option3">Option 3</option>
+            </select><br>
+
+            <button type="button" onclick="displayBookingDetails()">Book</button>
+            <button type="reset">Reset</button>
+        </form>
+
+        <div id="bookingDetails" style="margin-top: 20px;"></div>
+
+        <script>
+            function displayBookingDetails() {
+            var form = document.getElementById("dineBookingForm");
+            var visitorName = form.elements["visitorName"].value;
+            var numMembers = form.elements["numMembers"].value;
+            var contactNo = form.elements["contactNo"].value;
+            var email = form.elements["email"].value;
+            var foodType = form.querySelector('input[name="foodType"]:checked').value;
+            var roomStatus = form.querySelector('input[name="roomStatus"]:checked').value;
+            var venuePreference = form.elements["venuePreference"].value;
+
+            var bookingDetailsDiv = document.getElementById("bookingDetails");
+            bookingDetailsDiv.innerHTML = `
+                <h2>Booking Details</h2>
+                <p>Visitor Name: ${visitorName}</p>
+                <p>Number of members: ${numMembers}</p>
+                <p>Contact No: ${contactNo}</p>
+                <p>Email: ${email}</p>
+                <p>Type of Food: ${foodType}</p>
+                <p>Room Status: ${roomStatus}</p>
+                <p>Venue Preference: ${venuePreference}</p>
+            `;
+            }
+        </script>
+        
+
+    </body>
+</html>
