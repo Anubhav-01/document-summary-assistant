@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# Document Summary Assistant Setup Script
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# --- Folders ---
+Write-Host "Creating project structure..."
+mkdir document-summary-assistant -Force
+cd document-summary-assistant
+mkdir backend frontend
 
-## Available Scripts
+# --- Backend Setup ---
+Write-Host "Setting up backend..."
+cd backend
+npm init -y
+npm install express cors multer pdf-parse tesseract.js dotenv axios supabase-js
+npm install --save-dev nodemon
 
-In the project directory, you can run:
+mkdir routes services uploads
 
-### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# --- Frontend Setup ---
+Write-Host "Setting up frontend..."
+cd frontend
+npx create-react-app@latest . --use-npm
+npm install axios
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+mkdir src\components
 
-### `npm test`
+Write-Host "Setup complete! Run backend with 'npm run dev' in backend folder and frontend with 'npm start' in frontend folder."
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-### `npm run build`
+### PROJECT STRUCTURE
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+document-summary-assistant/
+├── backend/
+│   ├── routes/
+│   │   ├── upload.js
+│   │   └── summarize.js
+│   ├── services/
+│   │   ├── ocr.js
+│   │   └── pdfParser.js
+│   ├── uploads/             # Temporary file storage
+│   ├── app.js
+│   ├── package.json
+│   └── .env
+│
+└── frontend/
+    ├── src/
+    │   ├── components/
+    │   │   ├── UploadComponent.jsx
+    │   │   ├── ExtractedTextViewer.jsx
+    │   │   └── SummaryViewer.jsx
+    │   ├── App.jsx
+    │   └── index.js
+    ├── package.json
+    └── tailwind.config.js
